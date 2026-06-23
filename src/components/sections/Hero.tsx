@@ -3,9 +3,12 @@ import { LinkButton } from '../ui/Button'
 import { IconArrowRight, IconSparkles, IconCheck } from '../ui/icons'
 import { products } from '../../data/products'
 
-// Imagem de tech (Pexels, uso livre). Tem fallback: se falhar, o frame mostra o gradiente.
-const TECH_IMG =
-  'https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1400'
+const CHART = [45, 70, 40, 85, 60, 95, 55, 78]
+const STATS = [
+  ['+38%', 'crescimento'],
+  ['1.2k', 'clientes'],
+  ['99.9%', 'uptime'],
+]
 
 export function Hero() {
   return (
@@ -53,20 +56,60 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Visual principal: imagem de tech num frame com brilho + chips flutuantes */}
+        {/* Visual principal: mockup de produto (browser + dashboard) renderizado */}
         <div className="relative mx-auto mt-4 max-w-5xl animate-fade-up pb-2">
-          <div aria-hidden className="pointer-events-none absolute -inset-x-12 -top-10 h-48 rounded-full bg-brand-600/20 blur-[90px]" />
-          <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-brand-900/40 to-slate-900 shadow-2xl shadow-brand-950/40">
-            <img
-              src={TECH_IMG}
-              alt="Time de tecnologia construindo produtos digitais"
-              loading="eager"
-              className="aspect-[16/9] w-full object-cover opacity-90"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none'
-              }}
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute -inset-x-12 -top-10 h-48 rounded-full bg-brand-600/25 blur-[90px]" />
+          <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-brand-950/40">
+            {/* barra do navegador */}
+            <div className="flex items-center gap-2 border-b border-slate-800 bg-slate-950/60 px-4 py-3">
+              <span className="h-3 w-3 rounded-full bg-red-400/70" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/70" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
+              <span className="ml-3 rounded-md bg-slate-800/80 px-3 py-1 text-[11px] text-slate-400">app.onway.tech</span>
+            </div>
+            {/* corpo do app */}
+            <div className="grid grid-cols-[1fr] sm:grid-cols-[150px_1fr]">
+              {/* sidebar */}
+              <div className="hidden flex-col gap-3 border-r border-slate-800 bg-slate-950/40 p-4 sm:flex">
+                <div className="mb-1 flex items-center gap-2">
+                  <span className="h-5 w-5 rounded-md bg-gradient-to-br from-brand-500 to-accent-500" />
+                  <span className="h-2.5 w-16 rounded bg-slate-700" />
+                </div>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className={`h-2.5 w-2.5 rounded ${i === 1 ? 'bg-brand-400' : 'bg-slate-700'}`} />
+                    <span className={`h-2 rounded ${i === 1 ? 'w-20 bg-slate-500' : 'w-16 bg-slate-800'}`} />
+                  </div>
+                ))}
+              </div>
+              {/* conteúdo */}
+              <div className="p-5 sm:p-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="h-3 w-32 rounded bg-slate-700" />
+                  <span className="h-7 w-24 rounded-lg bg-brand-600/80" />
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {STATS.map(([n, l]) => (
+                    <div key={l} className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                      <div className="text-base font-bold text-slate-100 sm:text-lg">{n}</div>
+                      <div className="mt-1.5 text-[10px] text-slate-500">{l}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <div className="mb-3 h-2.5 w-24 rounded bg-slate-700" />
+                  <div className="flex h-24 items-end gap-1.5 sm:h-28 sm:gap-2">
+                    {CHART.map((h, i) => (
+                      <div
+                        key={i}
+                        className="flex-1 rounded-t bg-gradient-to-t from-brand-700 to-accent-400"
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="absolute -left-3 top-1/3 hidden animate-float items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-xs shadow-xl sm:flex">
