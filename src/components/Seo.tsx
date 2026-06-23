@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const SITE = 'On Way Tech'
-const ORIGIN = 'https://on-way-tech.vercel.app'
+const ORIGIN = 'https://www.onwaytech.com.br'
 const OG_IMAGE = `${ORIGIN}/og-image.png`
 
 function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
