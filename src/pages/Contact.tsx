@@ -17,6 +17,7 @@ const interests = [
 
 export function Contact() {
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', company: '', interest: interests[0], message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -29,16 +30,37 @@ export function Contact() {
     return Object.keys(e).length === 0
   }
 
-  function handleSubmit(ev: FormEvent) {
-    ev.preventDefault()
-    if (!validate()) return
-    // Sem backend ainda: monta um e-mail pré-preenchido como fallback funcional.
+  function mailtoFallback() {
     const subject = encodeURIComponent(`[On Way Tech] Contato: ${form.interest}`)
     const body = encodeURIComponent(
       `Nome: ${form.name}\nE-mail: ${form.email}\nEmpresa: ${form.company || '-'}\nInteresse: ${form.interest}\n\n${form.message}`,
     )
     window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
-    setSent(true)
+  }
+
+  async function handleSubmit(ev: FormEvent) {
+    ev.preventDefault()
+    if (!validate()) return
+    setSending(true)
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (r.ok) {
+        setSent(true)
+        return
+      }
+      // API indisponível ou sem chave: cai no e-mail pré-preenchido.
+      mailtoFallback()
+      setSent(true)
+    } catch {
+      mailtoFallback()
+      setSent(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   const field = 'w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 transition-colors'
@@ -137,8 +159,8 @@ export function Contact() {
                       {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
                     </div>
 
-                    <Button type="submit" variant="gradient" size="lg" fullWidth>
-                      Enviar mensagem
+                    <Button type="submit" variant="gradient" size="lg" fullWidth disabled={sending}>
+                      {sending ? 'Enviando...' : 'Enviar mensagem'}
                     </Button>
                     <p className="text-center text-xs text-slate-500">
                       Ao enviar, você concorda em ser contatado pela On Way Tech.
