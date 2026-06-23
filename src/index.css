@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  On Way Tech: tokens de tema.
+
+  Dark-first (igual família OnWay). Neutros slate via CSS vars; tema escuro é o
+  DEFAULT (:root / .dark). Tema claro opt-in via .light (rampa invertida).
+  Brand: azul royal/azure (logo). Accent: azul-céu. Dark: navy midnight.
+*/
+
+:root,
+.dark {
+  /* Dark "midnight navy": frio e corporativo, casa com o azul da marca. */
+  --s-50: 248 250 252;
+  --s-100: 241 245 249;
+  --s-200: 226 232 240;
+  --s-300: 203 213 225;
+  --s-400: 148 163 184;
+  --s-500: 100 116 139;
+  --s-600: 71 85 105;
+  --s-700: 51 65 85;
+  --s-800: 30 41 59;
+  --s-900: 15 23 42;
+  --s-950: 8 12 26;
+  color-scheme: dark;
+}
+
+.light {
+  /* Light frio: branco azulado, alto contraste, fácil de ler. */
+  --s-50: 15 23 42;
+  --s-100: 30 41 59;
+  --s-200: 51 65 85;
+  --s-300: 71 85 105;
+  --s-400: 100 116 139;
+  --s-500: 100 116 139;
+  --s-600: 148 163 184;
+  --s-700: 203 213 225;
+  --s-800: 226 232 240;
+  --s-900: 241 245 249;
+  --s-950: 252 253 255;
+  color-scheme: light;
+}
+
+/* Tons semânticos pensados pra fundo escuro ficam lavados em superfície clara. */
+.light .text-accent-200, .light .text-accent-300, .light .text-accent-400 { color: rgb(3 105 161); }
+.light .text-brand-200,  .light .text-brand-300,  .light .text-brand-400  { color: rgb(29 78 216); }
+.light .text-emerald-300, .light .text-emerald-400 { color: rgb(4 120 87); }
+
+html {
+  background-color: rgb(var(--s-950));
+  color: rgb(var(--s-100));
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(59 130 246 / 0.35);
+}
+
+/* Scrollbar discreta no tema escuro. */
+.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: rgb(var(--s-700)); border-radius: 8px; }
+.dark ::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .ow-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .ow-gradient-text {
+    @apply bg-gradient-to-r from-brand-500 via-brand-400 to-accent-400 bg-clip-text text-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
